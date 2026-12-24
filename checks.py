@@ -69,8 +69,20 @@ agree = sum(round(pub[g, t].mean(), 2) == TABLE4[g][k][0] and round(pub[g, t].st
 agree_gen = sum(round(np.round(gen[g, t], 2).mean(), 2) == TABLE4[g][k][0]
                 and round(np.round(gen[g, t], 2).std(ddof=1), 2) == TABLE4[g][k][1]
                 for g, _, _ in GROUPS for k, t in enumerate(TIMES))
+from decimal import Decimal, ROUND_HALF_UP  # exact means: experimental 12 months is exactly 0.345
+
+
+def half_up(cells):
+    m = sum(Decimal(f"{c:.2f}") for c in cells) / len(cells)
+    return float(m.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+agree_gen_up = sum(half_up(gen[g, t]) == TABLE4[g][k][0]
+                   and round(np.round(gen[g, t], 2).std(ddof=1), 2) == TABLE4[g][k][1]
+                   for g, _, _ in GROUPS for k, t in enumerate(TIMES))
 print(f"   Supplement values give Table 4's mean and SD (two decimals) in {agree} of 8 columns; "
-      f"the generated values alone give them in {agree_gen} of 8.")
+      f"the generated values alone give them in {agree_gen} of 8 "
+      f"({agree_gen_up} of 8 if exact means are rounded half up).")
 
 # 2. Tests of Table 4
 obs("Table 4 P-values ('<0.001' in every column), recomputed from the supplement")

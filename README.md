@@ -5,7 +5,7 @@
 - 300 of the 320 per-patient scar widths in Supplementary file 1 ("Scar width raw data", both groups, four time points) equal, at the printed two decimals, the output of NumPy's legacy generator after `np.random.seed(42)`.
 - Recipe: for each group and time point, `np.random.normal(mean, sd, 40) + np.random.normal(0, 0.05 * sd, 40)`, rounded to two decimals; experimental means 0.20, 0.25, 0.30, 0.35 mm with SD 0.05; control means 3, 4, 5, 6 mm with SD 1.5. The eight columns use draws 0-639 of one stream, in order.
 - The paper presents these values as measurements: "Scar width: Using a high-precision measuring tool, the width of the widest part of the scar was measured at 1, 3, 6 and 12 months postoperatively" (Materials and methods). The supplement is headed "Supplementary materials: Raw data". No simulation is mentioned.
-- The supplement's values give the mean ± SD of the article's Table 4 in all 8 columns. The 20 cells that differ from the generated values are needed for that: the generated values alone give Table 4 in 2 of 8 columns.
+- The supplement's values give the mean ± SD of the article's Table 4 in all 8 columns. The 20 cells that differ from the generated values are needed for that: the generated values alone give Table 4 in 2 or 3 of 8 columns (the generated experimental 12-month mean is exactly 0.345, which rounds to 0.34 or 0.35).
 - The perioperative sheets and the Vancouver Scar Scale sheet of the same supplement also follow this seed-42 stream (correlations up to r = 0.99), but no exact recipe for them was found.
 
 ## Paper
@@ -150,7 +150,7 @@ First and last three patients of each group, from `compare.csv` (generated value
 
 `python checks.py` prints these, numbered as here.
 
-1. **Table 4 is computed from the supplement as published.** Recomputed from `scar_widths.csv`, all 8 group-by-time means and SDs equal Table 4 at two decimals (for example control 12 months: 5.947 ± 1.757 vs "5.95 ± 1.76"). From the generated values alone, only 2 of 8 do (control 12 months would be 6.049 ± 1.535; control 1 month 2.893 ± 1.196).
+1. **Table 4 is computed from the supplement as published.** Recomputed from `scar_widths.csv`, all 8 group-by-time means and SDs equal Table 4 at two decimals (for example control 12 months: 5.947 ± 1.757 vs "5.95 ± 1.76"). From the generated values alone, only 2 of 8 do, or 3 of 8 if the experimental 12-month mean of exactly 0.345 is rounded up to Table 4's 0.35 (control 12 months would be 6.049 ± 1.535; control 1 month 2.893 ± 1.196).
 2. **Table 4's P-values.** Each time point gives t-test P between 6e-34 and 6e-24 and Mann-Whitney P = 1.4e-14, consistent with "<0.001".
 3. **Recipe and seed.** Seed 42 with the noise term: 300 of 320 cells; without it: 134; the same recipe with seeds 0-999 other than 42: at most 21 (median 10).
 4. **The 20 cells that do not reproduce** (5 experimental, 15 control) are listed with published and generated values. Five differ from the generated value by a whole number of millimetres and keep its two decimals (control patient 5: 3.23 generated, "2.23" published, and 7.83 vs "2.83"; patient 27: 5.24 vs "3.24"; patient 32: 5.25 vs "4.25" and 5.40 vs "6.4"). Control patient 32 differs at all four time points, for example 0.77 generated and "4.83" published at three months.
@@ -167,7 +167,7 @@ The scar widths appear in Table 4 only; the article's one figure is a set of cli
 
 ## Not explained
 
-- **20 of the 320 scar-width cells** (observation 4) do not equal the generated value at two decimals. Five differ by a whole number of millimetres; the others by 0.02 to 4.06 mm. With them, the supplement's means and SDs equal Table 4; without them, 6 of 8 columns would not. Whether they were typed, corrected or taken from another source cannot be told from the files.
+- **20 of the 320 scar-width cells** (observation 4) do not equal the generated value at two decimals. Five differ by a whole number of millimetres; the others by 0.02 to 4.06 mm. With them, the supplement's means and SDs equal Table 4; without them, 5 or 6 of 8 columns would not. Whether they were typed, corrected or taken from another source cannot be told from the files.
 - **The perioperative sheets** (incision length, operation time, edema duration, wound healing time, cost, age; 480 numeric cells) follow the same seed-42 stream (observation 9), but no exact recipe was found: the correlations are below 1, so the values carry other terms that were not identified. The Discussion describes a fee schedule by incision length ("the base fee for incisions up to 3 cm is approximately 1,500 RMB"); no cost formula on top of the draws was found. A CPU `rngdetect screen` of these sheets did not finish within its 600-second limit per file, so they have not been screened for exact matches. These cells are not claimed as reproduced.
 - **The VSS sheet** (1,600 integer cells) follows the scar widths (observation 8), but the rule is an inference fitted to the data and leaves 0-4 rows per column unexplained; the split of each total into its four items was not reconstructed. These cells are not claimed as reproduced.
 - **Gender** (categorical) was not examined against the stream.
